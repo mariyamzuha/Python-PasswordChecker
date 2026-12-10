@@ -9,9 +9,9 @@ password_list = []
 
 try:
 
-        with open("common_passwords.txt", "r",encoding="utf-8") as file:
+        with open("2026common_passwords.txt", "r",encoding="utf-8") as file:
             for line in file:
-                password_list.append(line.strip())
+                password_list.append(line.strip().lower())
 
 except FileNotFoundError:
     password_list = None
@@ -31,7 +31,7 @@ def check_strength():
 
         base = lower.replace("@", "a").replace("0", "o").replace("$", "s").replace("3", "e").replace("1", "i")
 
-        if lower in password_list or (base != "" and base in password_list):
+        if lower in password_list or base in password_list:
             result_label.config(
                 text="Weak: common password pattern detected!",
                 fg="red"

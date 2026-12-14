@@ -38,7 +38,7 @@ def check_strength():
             )
 
             tips_label.config(
-                text="This is a common password, or a common word with numbers or symbols added."
+                text="This is a common password, or a common word with look-alike symbols."
             )
             return
 
